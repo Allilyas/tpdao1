@@ -1,16 +1,19 @@
 package net.ilyas.metier;
 
 import net.ilyas.dao.IDao;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
 
+@Component("metier")
 public class IMetierImpl implements IMetier {
     private IDao dao;
 
-    public IMetierImpl(IDao dao) {
+    public IMetierImpl (@Qualifier("d") IDao dao) {
         this.dao = dao;
     }
 
-    public IMetierImpl() {
-    }
+
 
     @Override
     public double calcul() {
